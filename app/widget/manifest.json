@@ -1,0 +1,91 @@
+{
+  "layout": "layout.json",
+  "icon": "icon.png",
+  "config": {
+    "title": {
+      "type": "string",
+      "source": {
+        "localStorage": "plab.w.title"
+      },
+      "required": false
+    },
+    "eq": {
+      "type": "string",
+      "source": {
+        "localStorage": "plab.w.eq"
+      },
+      "required": false
+    },
+    "note": {
+      "type": "string",
+      "source": {
+        "localStorage": "plab.w.note"
+      },
+      "required": false
+    },
+    "process": {
+      "type": "string",
+      "source": {
+        "localStorage": "plab.w.process"
+      },
+      "required": false
+    },
+    "state": {
+      "type": "string",
+      "source": {
+        "localStorage": "plab.w.state"
+      },
+      "required": false
+    },
+    "pic": {
+      "type": "string",
+      "source": {
+        "localStorage": "plab.w.pic"
+      },
+      "required": false
+    }
+  },
+  "interval": {
+    "seconds": 900
+  },
+  "data": {
+    "interval": 900,
+    "endpoint": "https://drrobotk.github.io/g2-physics-lab/widget.json",
+    "request": {
+      "method": "GET",
+      "url": "https://drrobotk.github.io/g2-physics-lab/widget.json"
+    },
+    "responseMap": {}
+  },
+  "defaultData": {
+    "config": {
+      "title": "Physics Lab",
+      "eq": "Open the app once",
+      "note": "to pick an equation",
+      "process": "",
+      "state": "",
+      "pic": ""
+    },
+    "response": {}
+  },
+  "bindings": {
+    "title": {
+      "from": "config.title"
+    },
+    "eq": {
+      "from": "config.eq"
+    },
+    "note": {
+      "from": "config.note"
+    },
+    "process": {
+      "from": "config.process"
+    },
+    "state": {
+      "from": "config.state"
+    },
+    "pic": {
+      "from": "config.pic"
+    }
+  }
+}
