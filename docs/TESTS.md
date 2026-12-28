@@ -9,6 +9,8 @@ Package `physics-lab.ehpk`, sha256 `f5cf7a071c40447a37b38e1c9f88157547fd5a5cdd29
 | Official simulator 0.9.5: 12 pages, hold, tuning, menu, maths mode, exit | 2066/2066 picture sends |
 | Left running in the simulator | soak 300 s: 1135 pictures, 18 in the last 5 s; still answered a swipe |
 | Dashboard card, both sizes: current, old, no data | all fit; my own rendering, not Even's |
+| Gallery (`tests/gallery.mjs`), checked by eye after release | 58 drawings: diagrams, decays, equations, special settings |
+| Brightest picture over every slit, barrier and Ising setting (`tests/peak.mjs`), after release | 1.22% of the display, plus about 3% for text |
 | Private strings in the packed files | none |
 | Rebuild | byte-identical |
 
