@@ -1,0 +1,13 @@
+Twelve small physics experiments, computed live on your phone and shown on your glasses.
+
+Watch electrons land one by one and build up stripes. Send a particle through a wall it should not be able to cross. Follow an orbit whirling round a black hole, two waves passing through each other, a pendulum turning wild, tiny magnets at their tipping point, particles falling apart, and Feynman diagrams.
+
+Each page is explained in plain words. One menu press switches to the maths, with formulas and numbers.
+
+Swipe to change page. Press to hold. Long press to tune: change the wall, the temperature, the speed or the particle. The menu can also tilt the pendulum with your head.
+
+A dashboard card keeps an equation and a diagram in view. Open the app to refresh it.
+
+Every page is a simulation or a diagram, not a measurement. Particle data: Particle Data Group 2024. Constants: CODATA 2022.
+
+No account, no adverts, no tracking. The experiments work offline.
