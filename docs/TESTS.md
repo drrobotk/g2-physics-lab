@@ -30,8 +30,10 @@ Package `physics-lab.ehpk`, sha256 `f5cf7a071c40447a37b38e1c9f88157547fd5a5cdd29
 - Two identical swipes within 0.15 s count as one, because the glasses can report one action twice.
 - The simulator has no tilt sensor or ring: tilt was tested only with a stand-in bridge.
 
-## Not tested
-Real glasses: legibility, frame rate, long-press feel, tilt axis and sign, 5 minutes with the phone locked. The card inside the Even app. R1 ring. Battery use. Running from the QR code.
+## Real glasses
+Tried on real Even G2 glasses by the developer (reported 29/12/2026).
+
+No item-by-item result is recorded for: legibility, frame rate, long-press feel, tilt axis and sign, 5 minutes with the phone locked. The card inside the Even app. R1 ring. Battery use. Running from the QR code.
 
 ## Brightness of each simulator screen
 ```

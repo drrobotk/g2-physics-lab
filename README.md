@@ -18,7 +18,7 @@ This runs the app from GitHub, so it needs a connection to start, may stop when 
 
 **Your own copy:** build it (below), change `package_id` in `app.json` to one of your own, run `npm run pack`, and upload the `.ehpk` to your Even Hub account as a private build.
 
-**Not tested on real glasses yet.** What was and was not tested is in [docs/TESTS.md](docs/TESTS.md). Problems: [open an issue](https://github.com/drrobotk/g2-physics-lab/issues).
+**Tried on real Even G2 glasses by the developer.** What the automated tests cover, and what is not recorded, is in [docs/TESTS.md](docs/TESTS.md). Problems: [open an issue](https://github.com/drrobotk/g2-physics-lab/issues).
 
 ## Pages
 | Page | What it is | Settings |
