@@ -2,6 +2,8 @@
 
 Fifteen small physics experiments on your glasses, computed live on your phone. Each page is explained in plain words, with the maths one menu press away. No account, no adverts, no tracking.
 
+![Black holes merge](docs/img/chirp.png)
+![Attractor](docs/img/attractor.png)
 ![Double slit](docs/img/slit.png)
 ![Black hole orbit](docs/img/orbit.png)
 
@@ -18,7 +20,7 @@ This runs the app from GitHub, so it needs a connection to start, may stop when 
 
 **Your own copy:** build it (below), change `package_id` in `app.json` to one of your own, run `npm run pack`, and upload the `.ehpk` to your Even Hub account as a private build.
 
-**Tried on real Even G2 glasses by the developer.** What the automated tests cover, and what is not recorded, is in [docs/TESTS.md](docs/TESTS.md). Problems: [open an issue](https://github.com/drrobotk/g2-physics-lab/issues).
+**Version 1.0 was tried on real Even G2 glasses by the developer. The pages new in 1.1 have only run in the emulator so far.** What the automated tests cover, and what is not recorded, is in [docs/TESTS.md](docs/TESTS.md). Problems: [open an issue](https://github.com/drrobotk/g2-physics-lab/issues).
 
 ## Pages
 | Page | What it is | Settings |

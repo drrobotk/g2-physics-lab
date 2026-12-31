@@ -1,13 +1,17 @@
-Twelve small physics experiments, computed live on your phone and shown on your glasses.
+Fifteen pages of physics, computed live on your phone and shown on your glasses.
 
-Watch electrons land one by one and build up stripes. Send a particle through a wall it should not be able to cross. Follow an orbit whirling round a black hole, two waves passing through each other, a pendulum turning wild, tiny magnets at their tipping point, particles falling apart, and Feynman diagrams.
+Watch two black holes spiral in and merge, and see the wave they make. See nine different starts forget their past and meet at a black hole's horizon. Watch electrons build up stripes one by one. Send a particle through a wall it should not be able to cross. Follow an orbit whirling round a black hole, a pendulum turning wild, tiny magnets at their tipping point, particles falling apart, and Feynman diagrams.
+
+Measure g: hang your phone on a string and let it swing. Its motion sensor times the swing and works out gravity, with an error. Use a strong string over something soft. The screenshot shows a simulated swing.
+
+Predict first: pick what you think will happen, watch, then see if you were right.
 
 Each page is explained in plain words. One menu press switches to the maths, with formulas and numbers.
 
-Swipe to change page. Press to hold. Long press to tune: change the wall, the temperature, the speed or the particle. The menu can also tilt the pendulum with your head.
+Swipe to change page. Press to hold. Long press to tune: change the wall, the temperature, the masses or the particle. The menu can also tilt the pendulum with your head.
 
 A dashboard card keeps an equation and a diagram in view. Open the app to refresh it.
 
-Every page is a simulation or a diagram, not a measurement. Particle data: Particle Data Group 2024. Constants: CODATA 2022.
+Every page except Measure g is a simulation or a diagram, not a measurement. Particle data: Particle Data Group 2024. Constants: CODATA 2022.
 
 No account, no adverts, no tracking. The experiments work offline.
