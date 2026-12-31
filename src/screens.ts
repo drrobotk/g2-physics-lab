@@ -1,14 +1,16 @@
-// The twelve pages. Each makes a simulation from its settings and a seed: step() moves it one frame, text() is native
+// The fifteen pages. Each makes a simulation from its settings and a seed: step() moves it one frame, text() is native
 // glasses text (ASCII), draw() paints the tile. No clock is read here, so a run can be repeated exactly.
 import { DECAYS, DIAGRAMS, EQUATIONS } from './data.ts'
 import { DIM, dot, H, HI, line, LOW, math, MID, ring, trail, W, type C, type XY } from './draw.ts'
 import { feynman, LOOP } from './feynman.ts'
+import { attractor, chirp, swing } from './lab.ts'
 import * as P from './physics.ts'
+import type { SwingMeter } from './swing.ts'
 export type Text = { left: string; right: string; line: string; note: string }
 export type Sim = { step(): void; text(): Text; draw(c: C): void }
 export type Setting = { name: string; values: string[]; start: number }
-export type Env = { tilt: number | null }
-export type Screen = { id: string; name: string; settings: Setting[]; make(v: number[], seed: number, env: Env): Sim }
+export type Env = { tilt: number | null; swing?: SwingMeter }
+export type Screen = { id: string; name: string; measured?: boolean; settings: Setting[]; make(v: number[], seed: number, env: Env): Sim }
 const set = (name: string, values: (string | number)[], start = 0): Setting => ({ name, values: values.map(String), start })
 const sig = (x: number) => (x === 0 ? '0' : Math.abs(x) >= 0.01 && Math.abs(x) < 1000 ? String(Number(x.toPrecision(3))) : x.toExponential(1))
 
@@ -79,11 +81,14 @@ export const SCREENS: Screen[] = [
       text: () => ({ left: `p ${p.toFixed(2)} M\ne ${e}\nr ${(1 / o.u).toFixed(1)} M`, right: `ADVANCE\n${deg.toFixed(deg < 10 ? 1 : 0)} deg\nper orbit`, line: `weak field 6 pi/p would give ${((6 * 180) / p).toFixed(deg < 10 ? 1 : 0)} deg`, note: 'exact geodesic, to scale. Mercury: 43 arcsec/century' }),
       draw(c) { ring(c, 144, 72, 6 * sc, LOW, 1, [2, 4]); ring(c, 144, 72, Math.max(1.5, 2 * sc), HI, 2); trail(c, tr); if (tr.length) dot(c, 144 + (Math.cos(o.phi) * sc) / o.u, 72 - (Math.sin(o.phi) * sc) / o.u, 3.5, HI); if (6 * sc > 9) math(c, 'ISCO', Math.min(262, 150 + 6 * sc + 14), 132, 11, MID) } }
   } },
+  attractor,
+  chirp,
   { id: 'spacetime', name: 'TWIN PARADOX', settings: [set('Ship speed', BETA.map((b) => `${b} c`), 3)], make([i]) {
     const b = BETA[i], D = 4, T = (2 * D) / b; let f = 0; const F = 60
     return { step() { f = (f + 1) % (F + 12) }, text() { const w = P.twin(Math.min(1, f / F), D, b); return { left: `v ${b} c\ngamma\n${P.gamma(b).toFixed(3)}\n4 ly out`, right: `EARTH\n${w.t.toFixed(1)} yr\nSHIP\n${w.tau.toFixed(1)} yr`, line: `Earth clock now, in ship frame: ${w.now.toFixed(1)} yr`, note: 'ct up, x across, same scale. No GR needed' } },
       draw(c) { const s = 132 / T, X = (x: number) => 144 + (x - D / 2) * s, Y = (t: number) => 138 - t * s, w = P.twin(Math.min(1, f / F), D, b); line(c, [[X(0), Y(0)], [X(0) + 132, Y(0) - 132]], DIM, 1, [3, 5]); line(c, [[X(0), Y(0)], [X(0), Y(T)]], MID, 1.5); line(c, [[X(0), Y(0)], [X(D), Y(T / 2)], [X(0), Y(T)]], MID, 1.5); for (let k = 1; k < T; k++) line(c, [[X(0) - 4, Y(k)], [X(0), Y(k)]], LOW); const tau = T / P.gamma(b); for (let k = 1; k < tau; k++) { const q = P.twin(k / tau, D, b); line(c, [[X(q.x), Y(q.t)], [X(q.x) + 5, Y(q.t)]], '#ccc', 1.5) } line(c, [[X(0), Y(w.now)], [X(w.x), Y(w.t)]], HI, 1.5); dot(c, X(w.x), Y(w.t), 4, HI); dot(c, X(0), Y(w.t), 3, MID); ring(c, X(0), Y(w.now), 5, HI, 1.5); math(c, 'ct', X(0) - 14, 10, 14, '#ccc'); math(c, 'x', Math.min(280, X(D) + 14), 136, 14, '#ccc') } }
   } },
+  swing,
   { id: 'equation', name: 'EQUATION', settings: [set('Equation', EQUATIONS.map((e) => e.name))], make([i]) {
     const e = EQUATIONS[i]; let f = 0
     return { step() { if (f < 6) f++ }, text: () => ({ left: `No. ${i + 1}\nof ${EQUATIONS.length}`, right: '', line: e.name, note: e.note }), draw(c) { const w = math(c, e.eq, 144, 70, 34, f < 2 ? LOW : f < 4 ? MID : HI, 'center', 272); const h = (w / 2) * Math.min(1, f / 5); line(c, [[144 - h, 122], [144 + h, 122]], LOW) } }

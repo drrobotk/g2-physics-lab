@@ -11,6 +11,9 @@ export const PLAIN: Record<string, (v: number[]) => [string, string]> = {
   ybe: ([, j]) => ['Three particles cross in two different orders.', j ? 'The rule is broken here, so the order matters.' : 'Same answer both ways. That makes the model solvable.'],
   soliton: ([i]) => (i === 2 ? ['Two waves bound together, pulsing without fading.', 'An exact solution, not an approximation.'] : ['Two solitary waves meet and keep their shape.', 'They only end up shifted along.']),
   orbit: () => ['An orbit this close to a black hole does not close up.', 'Each loop swings round. Mercury does it too, very slightly.'],
+  attractor: ([, j]) => ['A field near a charged black hole, started nine ways.', j ? 'This hole is warm, so each one remembers its start.' : 'This hole is cold. All nine forget and meet at the horizon.'],
+  chirp: () => ['Two black holes spiral in and become one.', 'The wave rises in pitch, then rings out like a bell.'],
+  swing: () => ['Hang your phone on a string and let it swing.', 'Its motion sensor times the swing. That gives gravity.'],
   spacetime: () => ['One twin flies out and back. The other stays home.', 'The traveller comes back younger. Clocks show how much.'],
   equation: ([i]) => [EQUATIONS[i].name, EQUATIONS[i].note],
 }

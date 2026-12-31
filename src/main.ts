@@ -14,7 +14,7 @@ const FRAME = 250
 async function main() {
   const hosted = typeof (window as any).flutter_inappwebview?.callHandler === 'function'
   const bridge: EvenAppBridge | null = hosted ? await waitForEvenAppBridge() : null
-  const memory = new Map<string, string>(); let problem = '', stopped = false, paused = false, imu = false, imuBusy = false, level: number | null = null, lastType: number | undefined, lastAt = 0
+  const memory = new Map<string, string>(); let problem = '', awake = false, stopped = false, paused = false, imu = false, imuBusy = false, level: number | null = null, lastType: number | undefined, lastAt = 0
   const store = createStore(bridge ? { get: (k) => bridge.getLocalStorage(k), set: (k, v) => bridge.setLocalStorage(k, v) } : { get: async (k) => memory.get(k) ?? '', set: async (k, v) => { memory.set(k, v); return true } }, 2500, (t) => { problem = t })
   let app: ReturnType<typeof createApp> | null = null, glasses: ReturnType<typeof createGlasses> | null = null; const queued: (() => void)[] = []
   const when = (f: () => void) => { if (app) { f(); void changed() } else queued.push(f) }
@@ -48,10 +48,13 @@ async function main() {
   $('words').onclick = () => when(() => app!.words())
   /** Page and setting pickers follow the glasses, and are only rebuilt when the page changes. */
   function pickers() {
-    const s = SCREENS.find((x) => x.id === app!.page)!; pages.value = String(SCREENS.indexOf(s)); $('words').textContent = app!.maths ? 'Plain words' : 'Show the maths'
+    const s = SCREENS.find((x) => x.id === app!.page)!; pages.value = String(SCREENS.indexOf(s)); $('words').textContent = app!.maths ? 'Plain words' : 'Show the maths'; $('predict').textContent = app!.predict ? 'Predict first: on' : 'Predict first'
     if (shown !== s.id) { shown = s.id; box.replaceChildren(...s.settings.map((x, k) => { const l = document.createElement('label'), c = document.createElement('select'); l.append(x.name, c); c.append(...x.values.map((v, i) => new Option(v, String(i)))); c.onchange = () => when(() => app!.set(k, Number(c.value))); return l })) }
     box.querySelectorAll('select').forEach((c, k) => { const v = String(app!.values[k]); if (c.value !== v) c.value = v })
   }
+  $('predict').onclick = () => when(() => app!.guess())
+  // Measure g: the phone's own rotation sensor. Readings stop when the screen sleeps, so ask to keep it on.
+  window.addEventListener('devicemotion', (e) => { const r = e.rotationRate; if (r && app?.page === 'swing') { app.spin(e.timeStamp, r.alpha, r.beta, r.gamma); if (!awake) { awake = true; (navigator as any).wakeLock?.request('screen').catch(() => {}) } } })
   document.querySelectorAll<HTMLButtonElement>('[data-g]').forEach((b) => { b.onclick = () => gesture(b.dataset.g as Gesture) })
   if (bridge) { glasses = createGlasses(bridge, () => app!.view()); void glasses.create().then(() => sensor()) }
   queued.splice(0).forEach((f) => f())

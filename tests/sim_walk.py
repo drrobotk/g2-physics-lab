@@ -20,7 +20,9 @@ SEED = {}
 HOOK = ("<script>(()=>{const seed=%s,h=window.flutter_inappwebview;if(!h)return;const f=h.callHandler.bind(h);"
         "let sends=0,bad=0;const w=console.warn;h.callHandler=async(n,raw)=>{const x=typeof raw==='string'?JSON.parse(raw):raw;"
         "if(x&&x.method==='getLocalStorage'&&x.data&&x.data.key in seed){const v=seed[x.data.key];delete seed[x.data.key];return v}"
-        "const r=await f(n,raw);if(x&&x.method==='updateImageRawData'){sends++;if(r!=='success')bad++;console.log('frame '+sends+' '+r+' bad='+bad)}return r}})()</script>")
+        "const r=await f(n,raw);if(x&&x.method==='updateImageRawData'){sends++;if(r!=='success')bad++;console.log('frame '+sends+' '+r+' bad='+bad)}return r}})();"
+        # A made-up phone on a 50 cm string, so Measure g has something to time.
+        "setInterval(()=>{const t=performance.now()/1000,e=new Event('devicemotion');e.rotationRate={alpha:1,beta:62*Math.cos(t*2*Math.PI/1.4275),gamma:1};window.dispatchEvent(e)},16)</script>")
 
 class Files(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -58,16 +60,16 @@ def main():
             if len(now) > blank + 1500: break
             time.sleep(.25)
         shot('sim-00-boot'); time.sleep(5)
-        pages = ['feynman', 'slit', 'tunnel', 'pendulum', 'lorenz', 'decay', 'ising', 'ybe', 'soliton', 'orbit', 'spacetime', 'equation']
+        pages = ['feynman', 'slit', 'tunnel', 'pendulum', 'lorenz', 'decay', 'ising', 'ybe', 'soliton', 'orbit', 'attractor', 'chirp', 'spacetime', 'swing', 'equation']
         for i, name in enumerate(pages, 1):
-            time.sleep(12 if name in ('slit', 'tunnel', 'lorenz', 'ising', 'soliton', 'orbit') else 5); shot(f'sim-{i:02}-{name}')
+            time.sleep(12 if name in ('slit', 'tunnel', 'lorenz', 'ising', 'soliton', 'orbit') else 14 if name in ('attractor', 'chirp', 'swing') else 5); shot(f'sim-{i:02}-{name}')
             press('down', .3)
-        press('click', 1.5); shot('sim-13-held'); press('click', 1)
+        press('click', 1.5); shot('sim-16-held'); press('click', 1)
         # Settings changed in 0.2.0, tuning, menu. 
         def hold(): press('long_press', .8); press('long_press_release', 1)
         def go(n):
             for _ in range(n): press('down', 1.5)
-        go(1); hold(); shot('sim-15-tune'); press('down', 7); shot('sim-16-slit-partial'); press('down', 7); shot('sim-17-slit-full'); press('down', 1.5); hold()
+        go(1); hold(); shot('sim-17-tune'); press('down', 7); shot('sim-17-slit-partial'); press('down', 7); shot('sim-17-slit-full'); press('down', 1.5); hold()
         go(4); hold(); press('up', 5); shot('sim-18-neutron'); press('down', 1.5); hold()
         go(1); hold(); press('up', 9); shot('sim-19-ising-2.0'); press('up', 9); shot('sim-20-ising-1.5'); press('up', 9); shot('sim-21-ising-3.5'); hold()
         press('context_menu', 2); shot('sim-22-menu'); press('context_menu', 1)
@@ -79,7 +81,7 @@ def main():
         def visit(back, name, wait):
             for _ in range(back): press('up', 1.2)
             time.sleep(wait); shot(name)
-        visit(1, 'sim-28-maths-tunnel', 9); visit(1, 'sim-29-maths-slit', 7); visit(1, 'sim-30-maths-feynman', 3); visit(3, 'sim-31-maths-orbit', 9)
+        visit(1, 'sim-28-maths-tunnel', 9); visit(1, 'sim-29-maths-slit', 7); visit(1, 'sim-30-maths-feynman', 3); visit(6, 'sim-31-maths-orbit', 9); pick(2, 'sim-31b-maths-chirp'); pick(5, 'sim-31c-predict'); press('click', 3); shot('sim-31d-predict-run'); time.sleep(22); shot('sim-31e-predict-told'); pick(5, 'sim-31f-predict-off')
         count = lambda: int([e['message'] for e in json.loads(api('/api/console'))['entries'] if e['message'].startswith('frame ')][-1].split()[1])
         soak = int(os.environ.get('SOAK', '0')) # leave it running, then check it still animates and answers a swipe
         if soak:

@@ -115,3 +115,24 @@ export const gamma = (b: number) => 1 / Math.sqrt(1 - b * b)
 export const boost = (t: number, x: number, b: number): [number, number] => [gamma(b) * (t - b * x), gamma(b) * (x - b * t)]
 /** Out-and-back trip to a star at distance d. f runs 0 to 1. `now` is the Earth time simultaneous with the ship in the ship's frame. */
 export function twin(f: number, d: number, b: number) { const T = (2 * d) / b, t = f * T, out = f < 0.5, x = out ? b * t : 2 * d - b * t; return { T, t, x, tau: t / gamma(b), now: out ? t - b * x : t + b * x, out } }
+
+// ---- Charged dilaton black hole with electric charge Q and magnetic charge P (a = 1, G = 1). tau = 1/r. k = 0 is extremal, k > 0 warm.
+// Exact: phi = ln(H2/H1)/2 and e^{2U} = f/(H1 H2), with H1, H2 linear in tau and f = 1 - k tau.
+export const harmonic = (charge: number, a: number, k: number) => { if (!k) return (tau: number) => a + charge * tau; const s = (2 * charge) / (a * k), b = (Math.sqrt(1 + s * s) - 1) / 2; return (tau: number) => a * (1 + b * k * tau) }
+export function dilaton(Q: number, P: number, k: number, far: number) { const h1 = harmonic(Math.SQRT2 * Q, Math.exp(-far), k), h2 = harmonic(Math.SQRT2 * P, Math.exp(far), k); return { phi: (tau: number) => Math.log(h2(tau) / h1(tau)) / 2, warp: (tau: number) => 1 / (h1(tau) * h2(tau)), entropy: k ? (Math.PI * h1(1 / k) * h2(1 / k)) * k * k : 2 * Math.PI * Q * P } }
+export const horizonPhi = (Q: number, P: number) => Math.log(P / Q) / 2
+
+// ---- Two black holes merging. Inspiral at lowest order, then a join to the ringing of the final Kerr hole. No spin before.
+export const SUN = 4.925490947e-6 // seconds
+export type Merger = { m1: number; m2: number; mc: number; lost: number; spin: number; ring: number; damp: number; t: number[]; f: number[]; h: number[]; phase: number[]; sep: number[]; join: number }
+export function merger(m1: number, m2: number, cycles = 9, n = 1400): Merger {
+  const M = m1 + m2, eta = (m1 * m2) / (M * M), mc = M * eta ** 0.6, lost = M * (0.0559745 * eta + 0.580951 * eta ** 2 - 0.960726 * eta ** 3 + 3.35241 * eta ** 4), spin = 2 * Math.sqrt(3) * eta - 3.871 * eta ** 2 + 4.028 * eta ** 3
+  const ring = (1.5251 - 1.1568 * (1 - spin) ** 0.1292) / (2 * Math.PI * (M - lost) * SUN), damp = (0.7 + 1.4187 * (1 - spin) ** -0.499) / (Math.PI * ring), c = mc * SUN
+  const left = (f: number) => (5 / 256) * c * (Math.PI * c * f) ** (-8 / 3), pitch = (s: number) => ((5 / (256 * s)) ** 0.375 * c ** -0.625) / Math.PI
+  const fj = 0.7 * ring, s0 = left(fj), T = (ring - fj) / ((0.375 * fj) / s0)
+  // Phase left before the join is (8/5) of f x time left, so the start follows from the number of cycles wanted.
+  let a = s0, b = s0 * 1e4; const wound = (s: number) => 1.6 * (pitch(s) * s - fj * s0); for (let i = 0; i < 80; i++) { const m = Math.sqrt(a * b); if (wound(m) < cycles) a = m; else b = m }
+  const t0 = s0 - a, t1 = damp * 6, t: number[] = [], f: number[] = [], h: number[] = [], phase: number[] = [], sep: number[] = []; let ph = 0, join = 0
+  for (let i = 0; i < n; i++) { const x = t0 + ((t1 - t0) * i) / (n - 1), q = x < 0 ? pitch(s0 - x) : ring - (ring - fj) * Math.exp(-x / T); if (i) ph += Math.PI * (q + f[i - 1]) * ((t1 - t0) / (n - 1)); if (x < 0) join = i; t.push(x); f.push(q); phase.push(ph); h.push((x < 0 ? (q / fj) ** (2 / 3) : 1 / Math.cosh(x / damp)) * Math.cos(ph)); sep.push(x < 0 ? (Math.PI * q * M * SUN) ** (-2 / 3) : 0) }
+  return { m1, m2, mc, lost, spin, ring, damp, t, f, h, phase, sep, join }
+}
