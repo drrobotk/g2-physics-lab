@@ -60,7 +60,7 @@ def main():
             if len(now) > blank + 1500: break
             time.sleep(.25)
         shot('sim-00-boot'); time.sleep(5)
-        pages = ['feynman', 'slit', 'tunnel', 'pendulum', 'lorenz', 'decay', 'ising', 'ybe', 'soliton', 'orbit', 'attractor', 'chirp', 'spacetime', 'swing', 'equation']
+        pages = ['feynman', 'slit', 'tunnel', 'pendulum', 'lorenz', 'decay', 'ising', 'ybe', 'soliton', 'orbit', 'attractor', 'chirp', 'spacetime', 'equation', 'swing']
         for i, name in enumerate(pages, 1):
             time.sleep(12 if name in ('slit', 'tunnel', 'lorenz', 'ising', 'soliton', 'orbit') else 14 if name in ('attractor', 'chirp', 'swing') else 5); shot(f'sim-{i:02}-{name}')
             press('down', .3)

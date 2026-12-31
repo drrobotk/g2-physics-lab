@@ -38,8 +38,8 @@ This runs the app from GitHub, so it needs a connection to start, may stop when 
 | Attractor | a scalar field falling into an exact charged dilaton black hole; extremal holes forget its starting value, warm ones do not | charges, temperature |
 | Black holes merge | lowest-order inspiral joined to the ringdown of the final Kerr hole | masses |
 | Twin paradox | clocks and the ship's line of simultaneity | speed |
-| Measure g | hang the phone on a string: its rotation sensor times the swing and gives your own g, with an error | string length |
 | Equation | 28 equations, one picked each day | equation |
+| Measure g | hang the phone on a string: its rotation sensor times the swing and gives your own g, with an error | string length |
 
 ## Controls
 Swipe: page. Press: hold. Long press: tune, then swipe to change and press for the next setting. Press twice: stop tuning, or leave. Menu: plain words or the maths, jump to a page, step one frame, new random run, tilt gravity.

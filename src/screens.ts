@@ -88,9 +88,9 @@ export const SCREENS: Screen[] = [
     return { step() { f = (f + 1) % (F + 12) }, text() { const w = P.twin(Math.min(1, f / F), D, b); return { left: `v ${b} c\ngamma\n${P.gamma(b).toFixed(3)}\n4 ly out`, right: `EARTH\n${w.t.toFixed(1)} yr\nSHIP\n${w.tau.toFixed(1)} yr`, line: `Earth clock now, in ship frame: ${w.now.toFixed(1)} yr`, note: 'ct up, x across, same scale. No GR needed' } },
       draw(c) { const s = 132 / T, X = (x: number) => 144 + (x - D / 2) * s, Y = (t: number) => 138 - t * s, w = P.twin(Math.min(1, f / F), D, b); line(c, [[X(0), Y(0)], [X(0) + 132, Y(0) - 132]], DIM, 1, [3, 5]); line(c, [[X(0), Y(0)], [X(0), Y(T)]], MID, 1.5); line(c, [[X(0), Y(0)], [X(D), Y(T / 2)], [X(0), Y(T)]], MID, 1.5); for (let k = 1; k < T; k++) line(c, [[X(0) - 4, Y(k)], [X(0), Y(k)]], LOW); const tau = T / P.gamma(b); for (let k = 1; k < tau; k++) { const q = P.twin(k / tau, D, b); line(c, [[X(q.x), Y(q.t)], [X(q.x) + 5, Y(q.t)]], '#ccc', 1.5) } line(c, [[X(0), Y(w.now)], [X(w.x), Y(w.t)]], HI, 1.5); dot(c, X(w.x), Y(w.t), 4, HI); dot(c, X(0), Y(w.t), 3, MID); ring(c, X(0), Y(w.now), 5, HI, 1.5); math(c, 'ct', X(0) - 14, 10, 14, '#ccc'); math(c, 'x', Math.min(280, X(D) + 14), 136, 14, '#ccc') } }
   } },
-  swing,
   { id: 'equation', name: 'EQUATION', settings: [set('Equation', EQUATIONS.map((e) => e.name))], make([i]) {
     const e = EQUATIONS[i]; let f = 0
     return { step() { if (f < 6) f++ }, text: () => ({ left: `No. ${i + 1}\nof ${EQUATIONS.length}`, right: '', line: e.name, note: e.note }), draw(c) { const w = math(c, e.eq, 144, 70, 34, f < 2 ? LOW : f < 4 ? MID : HI, 'center', 272); const h = (w / 2) * Math.min(1, f / 5); line(c, [[144 - h, 122], [144 + h, 122]], LOW) } }
   } },
+  swing,
 ]

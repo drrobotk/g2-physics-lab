@@ -11,7 +11,7 @@ export const BOOT = 10
 export function createApp(deps: { now: () => Date; exit: () => void; save: (s: Saved) => void }, saved: Saved = {}) {
   const values = SCREENS.map((s) => s.settings.map((x) => x.start)), env = { tilt: null as number | null, swing: createSwing() }, old = (saved?.values ?? {}) as Record<string, unknown>
   SCREENS.forEach((s, i) => { const v = old[s.id]; if (Array.isArray(v) && s.id !== 'equation') s.settings.forEach((x, k) => { const n = v[k]; if (Number.isInteger(n) && n >= 0 && n < x.values.length) values[i][k] = n }) })
-  values[SCREENS.length - 1][0] = EQUATIONS.indexOf(today(deps.now()))
+  values[SCREENS.findIndex((s) => s.id === 'equation')][0] = EQUATIONS.indexOf(today(deps.now()))
   let page = Number.isInteger(saved?.page) && (saved.page as number) >= 0 && (saved.page as number) < SCREENS.length ? (saved.page as number) : 0
   let tune = false, held = false, which = 0, seed = 1, hint = 40, boot = 0, tiltOn = false, maths = saved?.maths === true, sim = make()
   // Predict first: ask, then run until the answer shows, then tell.
